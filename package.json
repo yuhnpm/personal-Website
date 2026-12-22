@@ -1,0 +1,48 @@
+{
+  "name": "personal-product-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "postinstall": "node scripts/copy-pdf-assets.mjs",
+    "predev": "node scripts/copy-pdf-assets.mjs",
+    "prebuild": "node scripts/copy-pdf-assets.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "api": "node --env-file-if-exists=.env.local server/index.mjs",
+    "admin:setup": "node --env-file-if-exists=.env.local server/setup-admin.mjs",
+    "admin:reset": "node --env-file-if-exists=.env.local server/setup-admin.mjs --reset",
+    "db:backup": "node --env-file-if-exists=.env.local scripts/backup-db.mjs",
+    "test:api": "node scripts/test-api.mjs",
+    "test:ui": "node scripts/smoke-upload.mjs",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "dompurify": "^3.5.2",
+    "jsdom": "^29.1.1",
+    "mammoth": "^1.13.1",
+    "marked": "^18.4.2",
+    "next": "^16.5.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.0",
+    "@types/node": "^22.15.30",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "d3-geo": "^3.1.2",
+    "eslint": "^9.30.0",
+    "eslint-config-next": "^16.5.1",
+    "tailwindcss": "^4.3.0",
+    "topojson-client": "^3.1.0",
+    "typescript": "^5.8.3",
+    "world-atlas": "^2.0.2"
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+public/pdfjs/
+data/
+.next/
+/out/
+/build/
+/coverage/
+.vercel/
+*.tsbuildinfo
+.env*
+!.env.example
+tmp/
+*.log
